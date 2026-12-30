@@ -1,0 +1,13 @@
+select * from Sales where BillNo=
+--update Sales set Cancelled=1 where BillNo= and ID_Sales=
+
+select * from SalesDetails where FK_Sales=
+
+select a.CurrentStock,s.Quantity from SalesDetails s join Stock a on s.FK_Stock=a.ID_Stock and s.FK_Items=a.FK_Items where S.FK_Sales= and A.FK_Store=
+
+--update a set a.CurrentStock=a.CurrentStock+s.Quantity  from SalesDetails s join Stock a on s.FK_Stock=a.ID_Stock and s.FK_Items=a.FK_Items where S.FK_Sales= and A.FK_Store=
+
+select * from  AccountHeadSubTransaction where FK_Transaction= and TransDate='' and TransMode='invtsl'
+select * from SCOREMALANAD..AccountHeadSubTransaction where FK_Transactionid= and TransDate='' and TransMode='invtsl'
+
+--update SCOREMALANAD..AccountHeadSubTransaction set cancelled=1 where FK_Transactionid= and TransDate='' and TransMode='invtsl'
