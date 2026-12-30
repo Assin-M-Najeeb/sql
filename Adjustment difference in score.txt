@@ -1,0 +1,12 @@
+SELECT
+FK_TransactionID,
+SUM(CASE WHEN transtype = 'R' THEN AhstAmount ELSE 0 END) AS Total_R,
+SUM(CASE WHEN transtype = 'P' THEN AhstAmount ELSE 0 END) AS Total_P,
+TransDate,TransMode
+FROM AccountHeadSubTransaction WHERE TransDate >= '2026-04-17' AND SubModule = 'invt' and Cancelled=0 and transfer=1 GROUP BY
+ FK_TransactionID,transdate,TransMode
+HAVING
+SUM(CASE WHEN transtype = 'R' THEN AhstAmount ELSE 0 END) <> SUM(CASE WHEN transtype = 'P' THEN AhstAmount ELSE 0 END);
+
+select * from accountheadsubtransaction where fk_transactionid=21827 and TransDate='2026-04-17' and TransMode='invtsl'
+select * from accountheadsubtransaction where fk_transactionid=22603 and TransDate='2026-04-21' and TransMode='invtsl'
